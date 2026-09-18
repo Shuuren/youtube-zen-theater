@@ -124,9 +124,15 @@ function getPlaylistHoverZone() {
 
 function bindEvents() {
   window.addEventListener('yt-navigate-finish', () => {
+    const previousTarget = watchNavigationTarget(currentUrl);
+    const pathChanged = previousTarget !== watchNavigationTarget(location.href);
+    currentUrl = location.href;
     resetWatchSurfaceState();
     chatClickCount = 0;
     chatLookupAttemptCount = 0;
+    if (pathChanged) {
+      zenEnabled = settings.autoZen && isWatchPage();
+    }
     scheduleApply(250);
     scheduleApply(1000);
   });
@@ -172,12 +178,14 @@ function bindEvents() {
 
     normalizeRevealSettings();
 
-    if (!settings.autoZen) {
-      zenEnabled = false;
-    }
+    if (changes.autoZen) {
+      if (!settings.autoZen) {
+        zenEnabled = false;
+      }
 
-    if (settings.autoZen && isWatchPage()) {
-      zenEnabled = true;
+      if (settings.autoZen && isWatchPage()) {
+        zenEnabled = true;
+      }
     }
 
     if (changes.hideLiveChat) {
@@ -193,6 +201,20 @@ function bindEvents() {
 
 function isWatchPage() {
   return WATCH_URL_PATTERN.test(location.pathname);
+}
+
+function watchNavigationTarget(url) {
+  const noHash = String(url).split('#')[0];
+  const queryIndex = noHash.indexOf('?');
+  const beforeQuery = queryIndex === -1 ? noHash : noHash.slice(0, queryIndex);
+  const query = queryIndex === -1 ? '' : noHash.slice(queryIndex + 1);
+  const path = beforeQuery.replace(/^https?:\/\/[^/]+/, '');
+  if (path !== '/watch') {
+    return path;
+  }
+
+  const videoPart = query.split('&').find((part) => part.startsWith('v='));
+  return path + '?' + (videoPart ? videoPart.slice(2) : '');
 }
 
 function scheduleApply(delay = 120) {
@@ -866,7 +888,7 @@ function handleShortcut(event) {
   }
 
   const isTKey = event.code === 'KeyT' || event.key?.toLowerCase() === 't';
-  if (!isTKey || isEditableTarget(event.target)) {
+  if (!isTKey || !isWatchPage() || shortcutPathHasEditable(event)) {
     return;
   }
 
@@ -887,11 +909,16 @@ function handleShortcut(event) {
   toggleZenMode();
 }
 
+function shortcutPathHasEditable(event) {
+  const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
+  return path.some((node) => isEditableTarget(node));
+}
+
 function isEditableTarget(target) {
   const element = target instanceof Element ? target : null;
   if (!element) {
     return false;
   }
 
-  return Boolean(element.closest('input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"]'));
+  return element.isContentEditable || Boolean(element.closest('input, textarea, select, [contenteditable="true"], [contenteditable="plaintext-only"]'));
 }
