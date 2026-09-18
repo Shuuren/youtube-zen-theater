@@ -17,20 +17,16 @@ const DEFAULT_SETTINGS = {
 };
 
 const CHAT_CLOSE_SELECTORS = [
-  'ytd-live-chat-frame#chat:not([collapsed]) #show-hide-button button',
-  'ytd-live-chat-frame#chat:not([collapsed]) #show-hide-button #button',
-  'ytd-live-chat-frame#chat:not([collapsed]) #show-hide-button tp-yt-paper-button',
-  'ytd-live-chat-frame#chat:not([collapsed]) yt-button-shape button',
-  'ytd-live-chat-frame#chat:not([collapsed]) #close-button button',
-  'ytd-live-chat-frame#chat:not([collapsed]) #close-button #button',
-  'ytd-live-chat-frame#chat:not([collapsed]) button[title*="Close"]',
-  'ytd-live-chat-frame#chat:not([collapsed]) button[title*="Hide"]',
-  'ytd-live-chat-frame#chat:not([collapsed]) button[aria-label*="Close"]',
-  'ytd-live-chat-frame#chat:not([collapsed]) button[aria-label*="Hide"]',
-  '#chat:not([collapsed]) #show-hide-button button',
-  '#chat:not([collapsed]) #close-button button',
-  '#chat:not([collapsed]) button[aria-label*="Close"]',
-  '#chat:not([collapsed]) button[aria-label*="Hide"]'
+  '#show-hide-button button',
+  '#show-hide-button #button',
+  '#show-hide-button tp-yt-paper-button',
+  'yt-button-shape button',
+  '#close-button button',
+  '#close-button #button',
+  'button[title*="Close"]',
+  'button[title*="Hide"]',
+  'button[aria-label*="Close"]',
+  'button[aria-label*="Hide"]'
 ];
 
 const THEATER_BUTTON_SELECTORS = [
@@ -40,16 +36,14 @@ const THEATER_BUTTON_SELECTORS = [
 ];
 
 const WATCH_URL_PATTERN = /^\/watch\b|^\/live\//;
-const LIVE_CHAT_URL_PATTERN = /^\/live_chat\b|^\/live_chat_replay\b/;
 const META_REVEAL_CLASSES = ['ytzt-reveal-meta-hover', 'ytzt-reveal-meta-drawer'];
 const PLAYLIST_REVEAL_CLASSES = ['ytzt-reveal-playlist-hover', 'ytzt-reveal-playlist-drawer'];
 
 let settings = { ...DEFAULT_SETTINGS };
 let currentUrl = location.href;
 const applyTimers = new Map();
-let observer = null;
-let observerTimer = 0;
 let chatClickCount = 0;
+let chatLookupAttemptCount = 0;
 let liveChatCloseResolved = false;
 let liveChatOpenObserved = false;
 let wideCookieWritten = false;
@@ -77,15 +71,7 @@ function bootWhenDocumentReady() {
 
 function init() {
   loadSettings().then(() => {
-    if (isLiveChatFramePage()) {
-      bindFrameEvents();
-      scheduleFrameChatClose(300);
-      scheduleFrameChatClose(1200);
-      return;
-    }
-
     zenEnabled = settings.autoZen;
-    startObserver();
     bindEvents();
     scheduleApply(0);
     scheduleApply(800);
@@ -136,33 +122,11 @@ function getPlaylistHoverZone() {
   return settings.sameSideSplit === 'details-top' ? 'bottom' : 'top';
 }
 
-function bindFrameEvents() {
-  chrome?.storage?.onChanged?.addListener((changes, area) => {
-    if (area !== 'sync') {
-      return;
-    }
-
-    for (const key of Object.keys(DEFAULT_SETTINGS)) {
-      if (changes[key]) {
-        settings[key] = changes[key].newValue;
-      }
-    }
-
-    normalizeRevealSettings();
-
-    if (settings.hideLiveChat) {
-      chatClickCount = 0;
-      liveChatCloseResolved = false;
-      liveChatOpenObserved = false;
-      scheduleFrameChatClose(100);
-    }
-  });
-}
-
 function bindEvents() {
   window.addEventListener('yt-navigate-finish', () => {
     resetWatchSurfaceState();
     chatClickCount = 0;
+    chatLookupAttemptCount = 0;
     scheduleApply(250);
     scheduleApply(1000);
   });
@@ -218,6 +182,7 @@ function bindEvents() {
 
     if (changes.hideLiveChat) {
       chatClickCount = 0;
+      chatLookupAttemptCount = 0;
       liveChatCloseResolved = false;
       liveChatOpenObserved = false;
     }
@@ -228,10 +193,6 @@ function bindEvents() {
 
 function isWatchPage() {
   return WATCH_URL_PATTERN.test(location.pathname);
-}
-
-function isLiveChatFramePage() {
-  return LIVE_CHAT_URL_PATTERN.test(location.pathname);
 }
 
 function scheduleApply(delay = 120) {
@@ -284,6 +245,7 @@ function applyZen() {
 
   if (!active) {
     chatClickCount = 0;
+    chatLookupAttemptCount = 0;
     liveChatCloseResolved = false;
     liveChatOpenObserved = false;
     clearHoverRevealTimer();
@@ -482,19 +444,31 @@ function togglePlaylistDrawer(event) {
 function updateMetaDrawerButton(button) {
   const isOpen = document.documentElement.classList.contains('ytzt-reveal-meta-drawer');
   const isLeftSide = getMetaRevealSide() === 'left';
-  button.setAttribute('aria-label', `${isOpen ? 'Hide' : 'Show'} video details`);
-  button.setAttribute('aria-expanded', String(isOpen));
-  button.dataset.ytztDrawer = 'details';
-  button.textContent = isOpen === isLeftSide ? '‹' : '›';
+  setAttributeIfChanged(button, 'aria-label', `${isOpen ? 'Hide' : 'Show'} video details`);
+  setAttributeIfChanged(button, 'aria-expanded', String(isOpen));
+  setAttributeIfChanged(button, 'data-ytzt-drawer', 'details');
+  setTextContentIfChanged(button, isOpen === isLeftSide ? '‹' : '›');
 }
 
 function updatePlaylistDrawerButton(button) {
   const isOpen = document.documentElement.classList.contains('ytzt-reveal-playlist-drawer');
   const isLeftSide = getPlaylistRevealSide() === 'left';
-  button.setAttribute('aria-label', `${isOpen ? 'Hide' : 'Show'} playlist`);
-  button.setAttribute('aria-expanded', String(isOpen));
-  button.dataset.ytztDrawer = 'playlist';
-  button.textContent = isOpen === isLeftSide ? '‹' : '›';
+  setAttributeIfChanged(button, 'aria-label', `${isOpen ? 'Hide' : 'Show'} playlist`);
+  setAttributeIfChanged(button, 'aria-expanded', String(isOpen));
+  setAttributeIfChanged(button, 'data-ytzt-drawer', 'playlist');
+  setTextContentIfChanged(button, isOpen === isLeftSide ? '‹' : '›');
+}
+
+function setAttributeIfChanged(element, name, value) {
+  if (element.getAttribute(name) !== value) {
+    element.setAttribute(name, value);
+  }
+}
+
+function setTextContentIfChanged(element, value) {
+  if (element.textContent !== value) {
+    element.textContent = value;
+  }
 }
 
 function clearMetaReveal() {
@@ -510,6 +484,7 @@ function resetWatchSurfaceState() {
   playlistOpenRequested = false;
   liveChatOpenObserved = false;
   chatClickCount = 0;
+  chatLookupAttemptCount = 0;
   liveChatCloseResolved = false;
   document.documentElement.classList.remove('ytzt-reveal-meta', ...META_REVEAL_CLASSES, ...PLAYLIST_REVEAL_CLASSES);
   for (const selector of ['ytd-watch-flexy[theater] #below', 'ytd-watch-flexy[theater] #secondary']) {
@@ -581,6 +556,10 @@ function handleDrawerWheel(event) {
     return;
   }
 
+  if (!isMetaRevealed() && !isPlaylistRevealed()) {
+    return;
+  }
+
   const scrollTarget = getWheelScrollTarget(event);
   if (!scrollTarget) {
     return;
@@ -595,20 +574,26 @@ function handleDrawerWheel(event) {
 }
 
 function getWheelScrollTarget(event) {
-  for (const playlistScrollContainer of getPlaylistScrollContainers()) {
-    if (isPointInsideScrollable(event, playlistScrollContainer)) {
-      return playlistScrollContainer;
+  if (isPlaylistRevealed()) {
+    for (const playlistScrollContainer of getPlaylistScrollContainers()) {
+      if (isPointInsideScrollable(event, playlistScrollContainer)) {
+        return playlistScrollContainer;
+      }
     }
   }
 
-  const metaDrawer = document.querySelector('ytd-watch-flexy[theater] #below');
-  if (isPointInsideScrollable(event, metaDrawer)) {
-    return metaDrawer;
+  if (isMetaRevealed()) {
+    const metaDrawer = document.querySelector('ytd-watch-flexy[theater] #below');
+    if (isPointInsideScrollable(event, metaDrawer)) {
+      return metaDrawer;
+    }
   }
 
-  const playlistDrawer = document.querySelector('ytd-watch-flexy[theater] #secondary');
-  if (isPointInsideScrollable(event, playlistDrawer)) {
-    return playlistDrawer;
+  if (isPlaylistRevealed()) {
+    const playlistDrawer = document.querySelector('ytd-watch-flexy[theater] #secondary');
+    if (isPointInsideScrollable(event, playlistDrawer)) {
+      return playlistDrawer;
+    }
   }
 
   return null;
@@ -734,6 +719,7 @@ function hasPlaylistContext() {
 function hideLiveChatByClick() {
   const chatFrame = document.querySelector('ytd-live-chat-frame#chat, ytd-live-chat-frame');
   if (!chatFrame) {
+    chatLookupAttemptCount = 0;
     if (liveChatOpenObserved) {
       liveChatCloseResolved = true;
     }
@@ -745,6 +731,7 @@ function hideLiveChatByClick() {
     if (liveChatOpenObserved || chatClickCount > 0) {
       liveChatCloseResolved = true;
     }
+    chatLookupAttemptCount = 0;
     return;
   }
 
@@ -752,46 +739,25 @@ function hideLiveChatByClick() {
   if (liveChatCloseResolved) {
     liveChatCloseResolved = false;
     chatClickCount = 0;
+    chatLookupAttemptCount = 0;
   }
 
-  if (chatClickCount > 12) {
+  if (chatClickCount > 12 || chatLookupAttemptCount >= 3) {
     return;
   }
 
+  chatLookupAttemptCount += 1;
   const chatFrameDocument = getLiveChatFrameDocument();
-  const closeButton = findFirst(CHAT_CLOSE_SELECTORS) || findChatButtonByText() ||
+  const closeButton = findFirst(CHAT_CLOSE_SELECTORS, chatFrame) || findChatButtonByText(chatFrame) ||
     (chatFrameDocument && (findFirst(CHAT_CLOSE_SELECTORS, chatFrameDocument) || findFrameChatButtonByText(chatFrameDocument)));
   if (!closeButton || !isVisible(closeButton)) {
     return;
   }
 
   chatClickCount += 1;
+  chatLookupAttemptCount = 0;
   closeButton.click();
   scheduleApply(800);
-}
-
-function scheduleFrameChatClose(delay) {
-  window.setTimeout(closeChatInsideFrame, delay);
-}
-
-function closeChatInsideFrame() {
-  if (!settings.hideLiveChat) {
-    return;
-  }
-
-  const candidates = [
-    '#close-button button',
-    '#close-button #button',
-    'button[aria-label*="Close"]',
-    'button[aria-label*="Hide"]',
-    'yt-icon-button[aria-label*="Close"] button',
-    'yt-icon-button[aria-label*="Hide"] button'
-  ];
-
-  const button = findFirst(candidates) || findFrameChatButtonByText();
-  if (button && isVisible(button)) {
-    button.click();
-  }
 }
 
 function findFrameChatButtonByText(root = document) {
@@ -807,8 +773,7 @@ function findFrameChatButtonByText(root = document) {
   }) || null;
 }
 
-function findChatButtonByText() {
-  const chatFrame = document.querySelector('ytd-live-chat-frame#chat, ytd-live-chat-frame');
+function findChatButtonByText(chatFrame = document.querySelector('ytd-live-chat-frame#chat, ytd-live-chat-frame')) {
   if (!chatFrame) {
     return null;
   }
@@ -884,6 +849,7 @@ function handleNavigation() {
 
   currentUrl = location.href;
   chatClickCount = 0;
+  chatLookupAttemptCount = 0;
   liveChatCloseResolved = false;
   resetWatchSurfaceState();
   if (settings.autoZen && isWatchPage()) {
@@ -892,75 +858,6 @@ function handleNavigation() {
 
   scheduleApply(250);
   scheduleApply(900);
-}
-
-function shouldApplyForMutation(record) {
-  if (record.type === 'childList') {
-    const target = record.target instanceof Element ? record.target : null;
-    if (target?.closest('#movie_player, .html5-video-player')) {
-      return false;
-    }
-
-    const changedNodes = [...record.addedNodes, ...record.removedNodes];
-    return !changedNodes.some((node) => {
-      const element = node instanceof Element ? node : node.parentElement;
-      return element?.matches('.ytp-contextmenu') || Boolean(element?.querySelector('.ytp-contextmenu'));
-    });
-  }
-
-  if (record.type !== 'attributes') {
-    return true;
-  }
-
-  const target = record.target instanceof Element ? record.target : null;
-  if (!target) {
-    return false;
-  }
-
-  if (record.attributeName === 'theater') {
-    return target.matches('ytd-watch-flexy');
-  }
-
-  if (record.attributeName === 'collapsed' || record.attributeName === 'hidden') {
-    return target.matches('ytd-live-chat-frame') || Boolean(target.closest('ytd-live-chat-frame'));
-  }
-
-  return false;
-}
-
-function startObserver() {
-  observer?.disconnect();
-  window.clearTimeout(observerTimer);
-  observerTimer = 0;
-
-  observer = new MutationObserver((records) => {
-    if (!records.some(shouldApplyForMutation)) {
-      return;
-    }
-
-    if (observerTimer) {
-      return;
-    }
-
-    observerTimer = window.setTimeout(() => {
-      observerTimer = 0;
-      if (isVideoContextMenuOpen()) {
-        return;
-      }
-
-      handleNavigation();
-      if (isWatchPage()) {
-        scheduleApply(180);
-      }
-    }, 120);
-  });
-
-  observer.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['theater', 'collapsed', 'hidden']
-  });
 }
 
 function handleShortcut(event) {
