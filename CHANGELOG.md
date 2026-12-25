@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- **Back to video** has its own page with a preview, like the other settings.
+
 ## 1.0.1, December 25, 2026
 
 - Changing **Queue and playlists** from Hidden back to In player brings the list back at once. It used to need a reload.

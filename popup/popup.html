@@ -339,12 +339,13 @@
           </div>
           <div class="page" data-page="refinements" data-title="Refinements" hidden>
             <div class="card">
-              <label class="row">
+              <div class="row nav split">
+                <button type="button" class="nav-hit" data-open="back-video" aria-label="Back to video options"></button>
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"/></svg></span>
-                <span class="text"><strong>Back to video<button type="button" class="info-mark" aria-label="About Back to video" aria-expanded="false" aria-controls="back-video-info"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 7.2v4M8 4.7v.1"/></svg></button></strong><small>When the video is out of view</small></span>
-                <span class="info-bubble" id="back-video-info" role="tooltip" hidden>The label shows on your first few videos. After that, just the arrow.</span>
-                <input type="checkbox" id="videoReturnEnabled" role="switch">
-              </label>
+                <span class="text"><strong>Back to video</strong><small>When the video is out of view</small></span>
+                <input type="checkbox" id="videoReturnEnabled" role="switch" aria-label="Back to video">
+                <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+              </div>
               <div class="row nav split">
                 <button type="button" class="nav-hit" data-open="timestamp" aria-label="Back to timestamp options"></button>
                 <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span>
@@ -352,6 +353,14 @@
                 <input type="checkbox" id="timeReturnEnabled" role="switch" aria-label="Back to timestamp">
                 <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
               </div>
+            </div>
+          </div>
+          <div class="page" data-page="back-video" data-parent="refinements" data-title="Back to video" data-preview="layout" hidden>
+            <div class="card">
+              <label class="row" data-demo-part="returns">
+                <span class="text"><strong>Back to video</strong><small>Its label shows on your first few videos, then just the arrow</small></span>
+                <input type="checkbox" data-mirror="videoReturnEnabled" role="switch">
+              </label>
             </div>
           </div>
           <div class="page" data-page="timestamp" data-parent="refinements" data-title="Back to timestamp" data-preview="motion" hidden>

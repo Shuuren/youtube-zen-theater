@@ -154,7 +154,10 @@
     ['Back to video', 1300, pillLeave, 'returns']
   ];
 
-  // Nothing plays on its own. Hovering a row plays that part once and holds
+  /** @type {typeof STEPS} */
+  const NO_RETURN = [['Back to video is off', 1300, () => scrollPage(420), 'returns']];
+
+  // On the Animations page nothing plays on its own. Hovering a row plays that part once and holds
   // on the result; toggling a part's switch replays it, so on and off can be
   // compared (the X extension's per-row previews). The main row plays all.
   // Once a switch is used, hovering stops replaying: only switches play.
@@ -200,7 +203,7 @@
     part = next;
     window.clearTimeout(timer);
     const settle = resetScene(true);
-    const steps = STEPS.filter((entry) => next === 'all' || entry[3] === next);
+    const steps = next === 'returns' && settings?.videoReturnEnabled === false ? NO_RETURN : STEPS.filter((entry) => next === 'all' || entry[3] === next);
     let index = 0;
 
     const run = () => {
@@ -222,8 +225,8 @@
     timer = window.setTimeout(run, settle + 80);
   }
 
-  /** @param {import('./popup.js').PopupSettings} next */
-  window.startAnimationDemo = (next) => {
+  /** @param {import('./popup.js').PopupSettings} next @param {string} [first] The part to play right away. */
+  window.startAnimationDemo = (next, first = '') => {
     window.clearTimeout(timer);
     settings = next;
     part = '';
@@ -232,6 +235,8 @@
     window.renderPreviewScene({ ...next, hideHeader: true, playlistLocation: 'card', hideLiveChat: true, hideRecommendations: true }, null);
     resetScene();
     caption('Hover a row to preview');
+
+    if (first) play(first);
   };
 
   /** @param {import('./popup.js').PopupSettings} next */

@@ -4,7 +4,7 @@ interface Window {
   YT_EXTRAS_PREVIEW?: { home: string; watch: string; player: string };
   showExtrasPreview?: (key: string | null) => void;
   updateExtrasPreview?: (settings: import('../popup/popup.js').PopupSettings) => void;
-  startAnimationDemo?: (settings: import('../popup/popup.js').PopupSettings) => void;
+  startAnimationDemo?: (settings: import('../popup/popup.js').PopupSettings, first?: string) => void;
   updateAnimationDemo?: (settings: import('../popup/popup.js').PopupSettings) => void;
   stopAnimationDemo?: () => void;
   introZenPreview?: (page: string) => void;

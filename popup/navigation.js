@@ -52,9 +52,9 @@ function showPage(page, opener, scroll) {
 
   window.setPreviewPage?.(id);
 
-  // Animations plays every animated part in the layout preview.
-  if (id === 'motion' && window.getPopupSettings) {
-    window.startAnimationDemo?.(window.getPopupSettings());
+  // Animations plays every animated part in the layout preview. Back to video plays its own on arrival.
+  if ((id === 'motion' || id === 'back-video') && window.getPopupSettings) {
+    window.startAnimationDemo?.(window.getPopupSettings(), id === 'back-video' ? 'returns' : '');
   } else {
     window.stopAnimationDemo?.();
 
