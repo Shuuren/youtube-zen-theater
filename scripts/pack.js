@@ -1,6 +1,6 @@
 // The files a browser needs, checked against the manifest and the popup.
 // `bun run build` copies them to install/ for Load unpacked. `bun run pack` zips them for the Chrome Web Store.
-import { cp, mkdir, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 
 const root = join(import.meta.dirname, '..');
@@ -324,6 +324,9 @@ async function main() {
 
     fail(stderr.trim() || `zip exited ${code}`);
   }
+
+  // The same zip under a name that never changes, for a release's fixed download address (llms.txt).
+  await copyFile(zipPath, join(outDir, 'yugen.zip'));
 
   const info = await stat(zipPath);
 

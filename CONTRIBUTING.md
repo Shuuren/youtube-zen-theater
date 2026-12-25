@@ -18,7 +18,7 @@ The checks need [Bun](https://bun.sh) and Node 22 or later.
 bun install
 bun run check   # lint, types and tests
 bun run build   # copies what the browser needs to install/
-bun run pack    # makes the store zip in dist/
+bun run pack    # makes the store zip in dist/, and yugen.zip for a release (upload both)
 ```
 
 ## Where things are

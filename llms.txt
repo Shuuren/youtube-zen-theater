@@ -1,0 +1,48 @@
+# Yūgen for YouTube
+
+> A calmer YouTube. Watch videos in theater mode without distractions. A free, open source browser extension for Chrome 123 or later and browsers built on it, such as Helium, Dia and Radian. Not for phones, Firefox or Safari.
+
+## Install
+
+Run this first. It asks the Chrome Web Store if Yūgen is listed, and downloads the latest release only if it isn't.
+
+```sh
+ID=jnfnnddipepgaibffglckakaifklfcpc
+DIR="$HOME/Yugen"
+if curl -fsS "https://clients2.google.com/service/update2/crx?response=updatecheck&prodversion=140.0&acceptformat=crx3&x=id%3D$ID%26uc" | grep -q 'status="ok"'; then
+  echo "STORE https://chromewebstore.google.com/detail/$ID"
+else
+  ZIP="$(mktemp)" && curl -fsSL https://github.com/Shuuren/yugen-youtube/releases/latest/download/yugen.zip -o "$ZIP" &&
+  mkdir -p "$DIR" && unzip -oq "$ZIP" -d "$DIR" && rm "$ZIP" && test -f "$DIR/manifest.json" && echo "FOLDER $DIR"
+fi
+```
+
+It prints one line:
+
+- `STORE <address>`: open the address in the user's browser. They press **Add to Chrome**.
+- `FOLDER <path>`: Yūgen is not in the store yet. Ask the user to open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select that folder. It has to stay there.
+
+The last step belongs to the user: Chrome 137 and later has no command that adds an extension. Don't judge by the store page itself, which answers 200 for extensions that don't exist.
+
+To check, open a YouTube video. It opens in Yūgen mode, and `T` turns it off and on.
+
+To update a `FOLDER` install, run the command again and press reload on Yūgen's card in `chrome://extensions`. Settings stay.
+
+For automated tests, Chromium and Chrome for Testing still accept `--load-extension=<path>`.
+
+## Use
+
+- `T`: Yūgen mode
+- `Shift+T`: theater mode
+- `Esc`: back the way you came
+- `/`: search, even with the header hidden
+
+Open Yūgen from the browser's toolbar to choose how videos start and which other distractions to hide.
+
+## More
+
+- [Guide](https://github.com/Shuuren/yugen-youtube/blob/main/docs/guide.md): every feature and setting
+- [Privacy](https://github.com/Shuuren/yugen-youtube/blob/main/docs/privacy.md): collects no data
+- [Changelog](https://github.com/Shuuren/yugen-youtube/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/Shuuren/yugen-youtube/blob/main/CONTRIBUTING.md): where things are in the code
+- [Report a bug](https://github.com/Shuuren/yugen-youtube/issues/new/choose)

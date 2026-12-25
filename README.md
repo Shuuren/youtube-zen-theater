@@ -27,10 +27,15 @@ The [guide](docs/guide.md) shows each one, and the keys.
 
 The Chrome Web Store listing is in review. Until it opens, add Yūgen by hand:
 
-1. Open the [latest release](../../releases/latest) and download the zip whose name starts with `yugen-`.
-2. Unzip it where you plan to keep it. Your browser loads Yūgen from that folder.
-3. Open `chrome://extensions` and turn on **Developer mode**.
-4. Choose **Load unpacked** and select the folder.
+1. Download [yugen.zip](https://github.com/Shuuren/yugen-youtube/releases/latest/download/yugen.zip) and unzip it where you plan to keep it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the folder.
+
+Or give this to your AI agent:
+
+```
+Install Yūgen by following https://raw.githubusercontent.com/Shuuren/yugen-youtube/main/llms.txt
+```
 
 Yūgen works in Chrome 123 or later and in browsers built on it, such as Helium, Dia and Radian. It doesn't work on phones, or in Firefox or Safari.
 
@@ -42,4 +47,4 @@ Found a bug? [Report it](../../issues/new/choose), or send a pull request with a
 
 ---
 
-Yūgen [collects no data](docs/privacy.md) and is not affiliated with YouTube or Google. [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+Yūgen [collects no data](docs/privacy.md). [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
