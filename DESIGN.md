@@ -41,6 +41,13 @@ shadow:
   raised: "0 1px 2px #1819390d, 0 6px 20px #1819391a"
   overlay: "0 2px 6px #18193914, 0 18px 48px #18193929"
 motion: { fast: 150ms, slow: 300ms, ease: "cubic-bezier(.2,.8,.2,1)" }
+key:
+  size: 96px # everything else scales from it
+  face: ["#232454", "#303169"]
+  sides: { top: "#3a3b78", left: "#1c1d47", right: "#141533", front: "#101128", edge: "#55539a" }
+  rim: "#a6b0f0"
+  letter: "#f6ede3"
+  press: { travel: 5px, scale: 0.91, brightness: 0.87, down: "210ms cubic-bezier(.22,1,.36,1)", hold: 125ms, up: "540ms cubic-bezier(.2,1.08,.34,1)" }
 ---
 
 # Prism Twilight
@@ -68,6 +75,14 @@ YouTube red appears only in the N6 icon and the video progress bar.
 ## Type, shape, motion
 
 There are five sizes: display, title, body, label and caption. The radii are 10, 16 and pill. There are two shadows: raised for cards and overlay for popovers. Transitions last 150 ms or 300 ms with ease-out, and they stop when the user has turned on reduced motion.
+
+## Key
+
+A shortcut shown as a picture is a sculpted keycap: a face in `accent`, four sloped sides lit from the top left, a rim from the light band and a cream letter. It looks the same in light and dark mode. A word such as Esc or Shift gets a cap one and a half times as wide.
+
+A press moves the whole cap. It goes down fast and a little too far, rests for at least 125 ms, then springs back past the top and settles. The shadow pulls in under it. What the key does starts 60 ms into the press, before it reaches the bottom.
+
+Use it in demos, the README and the guide, at 48 px or larger. Inside the popup and in running text a key stays a small outlined label.
 
 ## Not yet done
 

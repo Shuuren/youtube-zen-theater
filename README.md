@@ -1,10 +1,27 @@
 # Yūgen for YouTube
 
-Watch videos in theater mode without distractions.
+**A calmer YouTube.** Watch videos in theater mode without distractions.
 
-In **Yūgen mode**, the video fills your browser window and your tabs stay where they are.
+![The usual YouTube page. T is pressed and the video takes over the window. T is pressed again and the page comes back.](docs/images/yugen.webp)
 
-![The usual YouTube page. T is pressed and the video fills the browser window. T is pressed again and the page comes back.](docs/images/yugen.webp)
+## Go further with Yūgen
+
+Watch with more room and less clutter. Return from other apps and tabs to a full, uncluttered video.
+
+![Yūgen's menu open under its icon in the browser's toolbar, over a video in Yūgen mode.](docs/images/menu.webp)
+
+Yūgen is a browser extension. Open it from the toolbar to choose how videos start.
+
+## Refinements
+
+Few details that improve the watching experience.
+
+- **Out of the way:** The header stays hidden and easy to reach.
+- **Back to video:** Read as far into the comments as you like.
+- **Back to timestamp:** Undo a jump to another part of the video.
+- **Extras:** Choose which other distractions to hide.
+
+The [guide](docs/guide.md) shows each one, and the keys.
 
 ## Install
 
@@ -16,14 +33,6 @@ The Chrome Web Store listing is in review. Until it opens, add Yūgen by hand:
 4. Choose **Load unpacked** and select the folder.
 
 Yūgen works in Chrome 123 or later and in browsers built on it, such as Helium, Dia and Radian. It doesn't work on phones, or in Firefox or Safari.
-
-## Watching a video
-
-Videos open in Yūgen mode. Press `T` to turn it on or off, or `Shift+T` for theater mode.
-
-Comments, chapters, live chat and playlists open beside the video. **Back to video** returns you to the player from the comments, and **Back to timestamp** undoes a jump to another part of the video.
-
-Open Yūgen from the browser's toolbar to choose how videos start. **Extras** hide Shorts, the Home feed and more, and are off until you turn them on. The [guide](docs/guide.md) covers every setting.
 
 ## Make it yours
 
