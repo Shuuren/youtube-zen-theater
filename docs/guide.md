@@ -2,6 +2,8 @@
 
 Every setting, and what Yūgen does with it. Open the settings from the Yūgen icon in the toolbar.
 
+<img src="images/settings.png" width="372" alt="Yūgen's settings">
+
 ## Playback
 
 The header switch is **Start automatically on every video**. Under **Start in**, choose **Yūgen mode** or **Theater mode**. Yūgen mode fills the browser viewport as the watch page opens. Theater mode uses YouTube's theater layout, with the top bar and the page below. Turning off automatic startup leaves the initial layout to YouTube. **Load videos in theater** (on by default) sets YouTube's own theater setting, the `wide` cookie its theater button writes, so videos open in theater without the page jumping. Turning it or auto-start off puts your previous setting back. If you remove the extension with it on, press YouTube's theater button once to go back to the default view.
