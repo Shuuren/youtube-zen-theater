@@ -7,8 +7,8 @@ node_modules/
 diagnostics/
 __pycache__/
 
-# The website, design work and working notes stay on the maker's machine.
+# The website (its own private repository) and the working notes stay out of this one.
 /taste/
-/plans/
+/plans
 /archive/
 /lab.config.ts

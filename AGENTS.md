@@ -6,5 +6,5 @@
 - Preserve direct-loadable MV3 JavaScript, stored keys, and native YouTube controls. Do not add runtime frameworks, permissions, telemetry, or generated bundles.
 - Zen root classes are toggled in `src/content.js` `applyZen` and matched by `html.ytzt-*` rules in `src/zen.css`. `ytzt-native-playlist` means a playlist panel is present in native drawer mode.
 - User-facing words follow the `renshu-copywriting` skill where it is installed.
-- This repository is public and holds the extension only. The website and design work (`taste/`), working notes (`plans/`) and `archive/` are git-ignored and stay on the maker's machine. The site uses paid components, so never add it here.
+- This repository is public and holds the extension only. On the maker's machine two repositories share this folder: this one, and the private website in `taste/`, which has its own git. The working notes are in there too (`plans/` is a link to `taste/plans/`). Commit website and notes changes from inside `taste/`, extension changes from here. The site uses paid components, so never add any of it, or `archive/`, to this repository.
 - On the maker's machine, read and update `plans/WORKFLOW.md` for delegated work or handoffs. Elsewhere the repository is the source of truth.
