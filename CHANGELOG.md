@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1, December 25, 2026
+
+- Changing **Queue and playlists** from Hidden back to In player brings the list back at once. It used to need a reload.
+
 ## 1.0.0, December 25, 2026
 
 YouTube Zen Theater is now Yūgen for YouTube, rebuilt around YouTube's own player and panels.

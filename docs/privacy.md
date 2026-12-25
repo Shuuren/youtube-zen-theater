@@ -12,6 +12,6 @@ Yūgen does not collect, send or sell any data. It has no server, no account, no
 
 **The report.** **Advanced → Copy report** makes a text with your settings and the page's layout. It leaves out the video and your account, and goes nowhere unless you paste it somewhere.
 
-Questions? [Open an issue](https://github.com/Shuuren/youtube-zen-theater/issues).
+Questions? [Open an issue](https://github.com/Shuuren/yugen-youtube/issues).
 
 Last changed: December 25, 2026

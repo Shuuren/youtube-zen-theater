@@ -1,10 +1,12 @@
 # Contributing
 
-Bug reports, YouTube breakages and small fixes are welcome. For anything bigger, open an issue first, so nobody builds something that won't fit.
+Yūgen is open source so you can shape it to the way you watch. Your own copy can be anything you like, and you don't need to ask.
+
+Bug reports, YouTube breakages and small fixes are welcome here too. For a new feature, open an issue before you build it: some ideas fit everyone, and others are better in your own copy.
 
 ## Report a problem
 
-Use the [bug form](https://github.com/Shuuren/youtube-zen-theater/issues/new/choose). The most useful thing you can add is the text from **Advanced → Copy report**.
+Use the [bug form](https://github.com/Shuuren/yugen-youtube/issues/new/choose). The most useful thing you can add is the text from **Advanced → Copy report**.
 
 ## Run it
 

@@ -62,7 +62,6 @@ const controls = Object.fromEntries(
 
 const statusElement = document.getElementById('status');
 
-// Mode timing (test) radios are temporary and stay out of settings.
 const choices = document.querySelectorAll('input[type="radio"][name]');
 
 /** @type {Map<string, number>} */

@@ -1490,6 +1490,10 @@ function clearHeaderReveal() {
 /** @param {boolean} active */
 function syncPlayerPanels(active) {
   const classes = document.documentElement.classList;
+
+  // Before the list is measured: this rule hides it, and a list hidden by
+  // Yūgen must not look like one that is missing.
+  classes.toggle('ytzt-playlist-hidden', active && getPlaylistLocation() === 'hidden');
   const flexy = active ? document.querySelector(WATCH_HOST) : null;
   const playlist = flexy?.querySelector(PLAYLIST_PANEL);
   // Another extension can remove the list (Unhook's "Hide playlists"). Then
@@ -1530,8 +1534,6 @@ function syncPlayerPanels(active) {
     if (inPlayer) listButton.setAttribute('aria-pressed', String(playlistDocked));
     else listButton.removeAttribute('aria-pressed');
   }
-
-  classes.toggle('ytzt-playlist-hidden', active && getPlaylistLocation() === 'hidden');
 
   if (!active || !settings.hideLiveChat || !chat) {
     if (chatStartupTimer) finishStartupChat();

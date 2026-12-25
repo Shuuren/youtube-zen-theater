@@ -781,8 +781,12 @@ async function createHarness(initialSettings = {}, shouldRejectGet = false, befo
     getComputedStyle: (element) => {
       computedStyleCalls += 1;
 
+      // zen.css hides the list while this class is on.
+      const hiddenList = element?.tagName?.toLowerCase() === 'ytd-playlist-panel-renderer' &&
+        document.documentElement.classList.contains('ytzt-playlist-hidden');
+
       return {
-        display: element?.hasAttribute?.('hidden') ? 'none' : element?.style?.display || 'block',
+        display: hiddenList || element?.hasAttribute?.('hidden') ? 'none' : element?.style?.display || 'block',
         visibility: element?.style?.visibility || 'visible',
         getPropertyValue: () => ''
       };
@@ -1637,6 +1641,14 @@ async function testNativePlaylist() {
   harness.storage.emit({ playlistLocation: { newValue: 'hidden' } });
   await harness.settle(50);
   assert(hasClass(harness, 'ytzt-playlist-hidden') && !hasClass(harness, 'ytzt-native-playlist'), 'hidden playlist class missing');
+
+  // Yūgen's own rule hides the list here. Going back to the player must not read that as a missing list.
+  harness.storage.emit({ playlistLocation: { newValue: 'card' } });
+  await harness.settle();
+  assert(!hasClass(harness, 'ytzt-playlist-hidden') && hasClass(harness, 'ytzt-native-playlist') && hasClass(harness, 'ytzt-playlist-in-player'),
+    'Hidden to In player did not bring the player list back');
+  harness.storage.emit({ playlistLocation: { newValue: 'hidden' } });
+  await harness.settle();
   harness.storage.emit({ drawerImplementation: { newValue: 'custom' } });
   await harness.settle(50);
   assert(hasClass(harness, 'ytzt-playlist-hidden'), 'appearance changed explicit playlist location');

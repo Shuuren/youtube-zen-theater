@@ -16,7 +16,7 @@ It is YouTube's own player and YouTube's own page, with less around them.
 
 Yūgen is on its way to the Chrome Web Store. Until then:
 
-1. Download `yugen-1.0.0.zip` from the [latest release](../../releases/latest) and unzip it.
+1. Download the `yugen` zip from the [latest release](../../releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the unzipped folder.
 
@@ -68,9 +68,11 @@ YouTube changes its pages often, and some changes break things. [Open an issue](
 **Was this YouTube Zen Theater?**
 Yes. It was rebuilt and renamed in version 1.0.
 
-## Contributing
+## Make it yours
 
-Bug reports and small fixes are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run it and what a change needs. What changed in each version is in the [changelog](CHANGELOG.md).
+Yūgen is open source so you can change it to watch the way you want. Fork it, edit it and load your own copy: it is plain JavaScript, with nothing to compile. [CONTRIBUTING.md](CONTRIBUTING.md) shows where things are.
+
+Found a bug, or fixed one? [Open an issue](../../issues/new/choose) or a pull request. What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## License
 
