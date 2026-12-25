@@ -50,7 +50,11 @@
         group: 'browse',
         title: 'Hide Explore',
         detail: 'Music, Movies, Gaming and more',
-        hide: ['ytd-guide-section-renderer:has(a[href="/gaming"])'],
+        // YouTube now keeps the whole sidebar in one section, so these are matched row by row. Hiding the section took Home with it.
+        hide: [
+          'ytd-guide-section-renderer:has(a[href="/gaming"]):not(:has(a[href="/"]))',
+          'ytd-guide-entry-renderer:has(a:is([href="/gaming"], [href="/playables"], [href="/channel_memberships"], [href="/news"], [href="/sports"], [href="/podcasts"], [href="/learning"], [href^="/feed/storefront"], [href^="/feed/trending"], [href="/feed/charts"], [href="/channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ"]))'
+        ],
         probe: 'ytd-guide-section-renderer'
       },
       {
@@ -58,7 +62,10 @@
         group: 'browse',
         title: 'Hide More from YouTube',
         detail: 'Premium, Studio, Music and Kids links',
-        hide: ['ytd-guide-section-renderer:has(a[href="/premium"])'],
+        hide: [
+          'ytd-guide-section-renderer:has(a[href="/premium"]):not(:has(a[href="/"]))',
+          'ytd-guide-entry-renderer:has(a:is([href="/premium"], [href="/labs"], [href^="https://studio.youtube.com"], [href^="https://music.youtube.com"], [href^="https://www.youtubekids.com"], [href^="https://tv.youtube.com"]))'
+        ],
         probe: 'ytd-guide-section-renderer'
       },
       {

@@ -4,6 +4,7 @@
 
 - **Back to video** has its own page with a preview, like the other settings.
 - The **Animations** page no longer scrolls when everything on it already fits.
+- **Hide Explore** and **Hide More from YouTube** hide only their own links again. YouTube changed its sidebar, and they had started hiding all of it.
 
 ## 1.0.1, December 25, 2026
 
