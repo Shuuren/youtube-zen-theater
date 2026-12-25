@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.0.0, December 25, 2026
+
+YouTube Zen Theater is now Yūgen for YouTube, rebuilt around YouTube's own player and panels.
+
+**New**
+
+- Start every video in Yūgen mode or theater mode, and load it in theater so the page doesn't jump.
+- Comments, chapters, live chat and playlists open beside the video.
+- Back to video and Back to timestamp.
+- 13 Extras that hide more of YouTube. All off to begin with.
+- Smooth changes between the default page, theater mode and Yūgen mode. They follow the system's reduced motion setting.
+- New settings, with a live preview, export and import.
+- A page report for bug reports, without the video or account.
+
+**Changed**
+
+- `T` turns Yūgen mode on and `Shift` `T` theater mode. You can swap them.
+- Video details stay below the video, where YouTube puts them. The old side panel for them is gone.
+- The page does much less work while you scroll, watch or use live chat.
+
+## Earlier
+
+Versions before 1.0 were called YouTube Zen Theater. They are in the commit history.

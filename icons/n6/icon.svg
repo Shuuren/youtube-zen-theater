@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="squircle-clip">
+      <path d="M 128,8 L 384,8 C 466,8 504,46 504,128 L 504,384 C 504,466 466,504 384,504 L 128,504 C 46,504 8,466 8,384 L 8,128 C 8,46 46,8 128,8 Z"/>
+    </clipPath>
+
+    <clipPath id="panorama-clip">
+      <path d="M8 66 Q256 116 504 66 L504 412 Q256 362 8 412 Z"/>
+    </clipPath>
+
+    <linearGradient id="dark-sanctuary" x1="0" y1="8" x2="0" y2="504" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#02040E"/>
+      <stop offset="50%" stop-color="#06091B"/>
+      <stop offset="100%" stop-color="#050714"/>
+    </linearGradient>
+
+    <linearGradient id="pano-peace" x1="0" y1="74" x2="0" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232454"/>
+      <stop offset="30%" stop-color="#5E5997"/>
+      <stop offset="62%" stop-color="#B1A9BE"/>
+      <stop offset="86%" stop-color="#DCCDD1"/>
+      <stop offset="100%" stop-color="#F6EDE3"/>
+    </linearGradient>
+
+    <radialGradient id="pano-peach" cx="256" cy="384" r="297.68" gradientTransform="matrix(1.14 0 0 0.56 -35.84 168.96)" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEFCF8" stop-opacity="1"/>
+      <stop offset="36%" stop-color="#F4E8DF" stop-opacity="0.9316"/>
+      <stop offset="72%" stop-color="#CBBCC9" stop-opacity="0.3288"/>
+      <stop offset="100%" stop-color="#5E5997" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="concave-l" x1="8" y1="0" x2="146" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#181939" stop-opacity="0.37"/>
+      <stop offset="100%" stop-color="#181939" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="concave-r" x1="504" y1="0" x2="366" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#181939" stop-opacity="0.37"/>
+      <stop offset="100%" stop-color="#181939" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="curve-rim-top" x1="8" y1="0" x2="504" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C86D4" stop-opacity="0.06"/>
+      <stop offset="50%" stop-color="#A6B0F0" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7C86D4" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <linearGradient id="curve-rim-bot" x1="8" y1="0" x2="504" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6B2C6" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#FFEAE0" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#E6B2C6" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <linearGradient id="yt-red" x1="0" y1="-90" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3A26"/>
+      <stop offset="44%" stop-color="#EE0E06"/>
+      <stop offset="100%" stop-color="#BD0000"/>
+    </linearGradient>
+
+    <radialGradient id="yt-sheen" cx="0" cy="-34" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF725A" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#FF2818" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="yt-rim" x1="0" y1="-90" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFDAD0" stop-opacity="0.48"/>
+      <stop offset="25%" stop-color="#FF8C7A" stop-opacity="0.06"/>
+      <stop offset="84%" stop-color="#8A0000" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFC5B6" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="play-white" x1="0" y1="-40" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F3F8"/>
+    </linearGradient>
+
+    <linearGradient id="outer-rim" x1="0" y1="8" x2="0" y2="504" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C96DC" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#9E82BA" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#E8B4BA" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <filter id="blur-bounce" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <filter id="blur-yt" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+
+    <filter id="blur-play" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5.2"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)" transform="translate(256 256) scale(0.96) translate(-256 -256)">
+    <!-- Velvety dark midnight cinema sanctuary -->
+    <rect x="8" y="8" width="496" height="496" fill="url(#dark-sanctuary)"/>
+
+    <!-- Whisper-soft indigo ceiling bounce above curved screen -->
+    <ellipse cx="256" cy="84" rx="188" ry="38" fill="#7F7EAE" opacity="0.2" filter="url(#blur-bounce)"/>
+
+    <!-- Soft warm peach and crimson reflection across the dark curved floor -->
+    <ellipse cx="256" cy="416" rx="206" ry="52" fill="#F1E7DE" opacity="0.24" filter="url(#blur-bounce)"/>
+    <ellipse cx="256" cy="406" rx="124" ry="26" fill="#E8180E" opacity="0.2" filter="url(#blur-bounce)"/>
+
+    <!-- Sweeping curved panoramic twilight screen -->
+    <g clip-path="url(#panorama-clip)">
+      <rect x="8" y="64" width="496" height="350" fill="url(#pano-peace)"/>
+      <rect x="8" y="64" width="496" height="350" fill="url(#pano-peach)"/>
+      <!-- Subtle concave lateral depth shading -->
+      <rect x="8" y="64" width="138" height="350" fill="url(#concave-l)"/>
+      <rect x="366" y="64" width="138" height="350" fill="url(#concave-r)"/>
+    </g>
+
+    <!-- Delicate atmospheric edge light along curved horizon rims -->
+    <path d="M8 66 Q256 116 504 66" fill="none" stroke="url(#curve-rim-top)" stroke-width="1.5"/>
+    <path d="M8 412 Q256 362 504 412" fill="none" stroke="url(#curve-rim-bot)" stroke-width="1.8"/>
+
+    <!-- Hero YouTube mark centered inside the curved panoramic screen -->
+    <g transform="translate(256 239) scale(0.8944)">
+      <path d="M 0,-90 C 52,-90 75,-89 100,-85 C 116,-82.44 124.25,-72 125.5,-56 C 128,-24 128,24 125.5,56 C 124.25,72 116,82.44 100,85 C 75,89 52,90 0,90 C -52,90 -75,89 -100,85 C -116,82.44 -124.25,72 -125.5,56 C -128,24 -128,-24 -125.5,-56 C -124.25,-72 -116,-82.44 -100,-85 C -75,-89 -52,-90 0,-90 Z" fill="#180217" opacity="0.48" transform="translate(0, 15)" filter="url(#blur-yt)"/>
+
+      <path d="M 0,-90 C 52,-90 75,-89 100,-85 C 116,-82.44 124.25,-72 125.5,-56 C 128,-24 128,24 125.5,56 C 124.25,72 116,82.44 100,85 C 75,89 52,90 0,90 C -52,90 -75,89 -100,85 C -116,82.44 -124.25,72 -125.5,56 C -128,24 -128,-24 -125.5,-56 C -124.25,-72 -116,-82.44 -100,-85 C -75,-89 -52,-90 0,-90 Z" fill="url(#yt-red)"/>
+      <path d="M 0,-90 C 52,-90 75,-89 100,-85 C 116,-82.44 124.25,-72 125.5,-56 C 128,-24 128,24 125.5,56 C 124.25,72 116,82.44 100,85 C 75,89 52,90 0,90 C -52,90 -75,89 -100,85 C -116,82.44 -124.25,72 -125.5,56 C -128,24 -128,-24 -125.5,-56 C -124.25,-72 -116,-82.44 -100,-85 C -75,-89 -52,-90 0,-90 Z" fill="url(#yt-sheen)"/>
+      <path d="M 0,-89.2 C 51.5,-89.2 74.4,-88.2 99.2,-84.2 C 114.9,-81.7 123.3,-71.4 124.6,-55.5 C 127.1,-23.8 127.1,23.8 124.6,55.5 C 123.3,71.4 114.9,81.7 99.2,84.2 C 74.4,88.2 51.5,89.2 0,89.2 C -51.5,89.2 -74.4,88.2 -99.2,84.2 C -114.9,81.7 -123.3,71.4 -124.6,55.5 C -127.1,23.8 -127.1,-23.8 -124.6,-55.5 C -123.3,-71.4 -114.9,-81.7 -99.2,-84.2 C -74.4,-88.2 -51.5,-89.2 0,-89.2 Z" fill="none" stroke="url(#yt-rim)" stroke-width="1.6"/>
+
+      <path d="M -24,-33.5 Q -24,-40 -18.38,-36.74 L 39.38,-3.26 Q 45,0 39.38,3.26 L -18.38,36.74 Q -24,40 -24,33.5 Z" fill="#6E0000" opacity="0.45" transform="translate(0, 5)" filter="url(#blur-play)"/>
+      <path d="M -24,-33.5 Q -24,-40 -18.38,-36.74 L 39.38,-3.26 Q 45,0 39.38,3.26 L -18.38,36.74 Q -24,40 -24,33.5 Z" fill="url(#play-white)"/>
+    </g>
+
+    <!-- Subtle squircle inner rim -->
+    <path d="M 128,8.75 L 384,8.75 C 465.5,8.75 503.25,46.5 503.25,128 L 503.25,384 C 503.25,465.5 465.5,503.25 384,503.25 L 128,503.25 C 46.5,503.25 8.75,465.5 8.75,384 L 8.75,128 C 8.75,46.5 46.5,8.75 128,8.75 Z" fill="none" stroke="url(#outer-rim)" stroke-width="1.5"/>
+  </g>
+</svg>

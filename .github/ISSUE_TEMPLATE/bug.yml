@@ -1,0 +1,24 @@
+name: Something is broken
+description: A video, panel or setting doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you saw and what you expected. A picture helps.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Yūgen's report
+      description: On the YouTube page with the problem, open Yūgen's settings, then Advanced → Copy report. It leaves out the video and your account.
+      render: text
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 159 on macOS
+    validations:
+      required: true

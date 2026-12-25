@@ -1,4 +1,14 @@
 .DS_Store
 *.zip
+dist/
+/install/
 logs/
+node_modules/
 diagnostics/
+__pycache__/
+
+# The website, design work and working notes stay on the maker's machine.
+/taste/
+/plans/
+/archive/
+/lab.config.ts

@@ -1,0 +1,23 @@
+{
+  "name": "yugen-for-youtube",
+  "version": "1.0.0",
+  "description": "Watch YouTube videos in theater mode without distractions.",
+  "license": "MIT",
+  "repository": "github:Shuuren/youtube-zen-theater",
+  "private": true,
+  "scripts": {
+    "lint": "oxlint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/lag-regression.js && node scripts/popup-regression.js && node scripts/diagnostic-regression.js && node scripts/native-panels-regression.js && node scripts/extras-regression.js",
+    "check": "bun run lint && bun run typecheck && bun run test",
+    "build": "bun scripts/pack.js --install",
+    "pack": "bun scripts/pack.js"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.85.0",
+    "@types/chrome": "0.3.0",
+    "@types/node": "26.6.2",
+    "oxlint": "1.85.0",
+    "typescript": "7.0.2"
+  }
+}

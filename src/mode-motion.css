@@ -1,0 +1,117 @@
+/* Mode changes (src/mode-motion.js): default view, theater and Yūgen mode.
+   The player glides to its new box over 720 ms on the calm curve the site's
+   stage uses, cubic-bezier(.32,.72,0,1). The top bar leaves first, then the
+   new page fades in on top of the old one. The old page stays opaque
+   underneath, so nothing dims. Names exist only while a change runs.
+   Every part scales with --ytzt-mode-ms and --ytzt-mode-ease. */
+:root {
+  --ytzt-mode-ms: 720ms;
+  --ytzt-mode-ease: cubic-bezier(.32, .72, 0, 1);
+}
+
+[data-ytzt-mode="player"] {
+  view-transition-name: ytzt-player;
+}
+
+[data-ytzt-mode="masthead"] {
+  view-transition-name: ytzt-masthead;
+}
+
+/* YouTube names its own parts permanently (#player-container
+   "player-resize", #below "metadata", #secondary "secondary-column").
+   Inside our change they became extra groups: the sidebar slid over the
+   video and the player's black box morphed around it. Only our parts move. */
+html.ytzt-mode-moving :not([data-ytzt-mode]) {
+  view-transition-name: none !important;
+}
+
+/* While a change runs, the video already fills the new player box the way
+   YouTube will size it once its ResizeObserver runs (mode-picture.js). */
+#movie_player[data-ytzt-mode-fit] video.html5-main-video {
+  top: 0 !important;
+  left: 0 !important;
+  width: var(--ytzt-mode-fit-width) !important;
+  height: var(--ytzt-mode-fit-height) !important;
+  object-fit: contain !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Clicks reach YouTube's controls while the page settles. */
+  html.ytzt-mode-moving::view-transition {
+    pointer-events: none;
+  }
+
+  html.ytzt-mode-moving::view-transition-group(*) {
+    animation-duration: var(--ytzt-mode-ms);
+    animation-timing-function: var(--ytzt-mode-ease);
+  }
+
+  html.ytzt-mode-moving::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  html.ytzt-mode-moving::view-transition-new(root) {
+    animation: ytzt-mode-in calc(var(--ytzt-mode-ms) * .611) var(--ytzt-mode-ease) calc(var(--ytzt-mode-ms) * .167) both;
+    mix-blend-mode: normal;
+  }
+
+  /* Only the live player is drawn, so the video keeps playing and no
+     frozen frame crossfades over it. */
+  html.ytzt-mode-moving::view-transition-old(ytzt-player) {
+    animation: none;
+    opacity: 0;
+  }
+
+  html.ytzt-mode-moving::view-transition-new(ytzt-player) {
+    animation: none;
+  }
+
+  /* The group holds the new box; mode-picture.js scales the live snapshot
+     so the video's own rectangle travels, with no crop or overfill. */
+  html.ytzt-mode-picture::view-transition-group(ytzt-player) {
+    animation: none;
+  }
+
+  html.ytzt-mode-picture::view-transition-new(ytzt-player) {
+    transform-origin: 0 0;
+  }
+
+  /* That scale fits the video, not the player box. Where the video does not
+     fill the box (a 4:3 video in theater), the controls rode with it past the
+     window edges or over the title. Before the video has loaded there is no
+     picture to fit, and the snapshot morphs as one image sized by width, so
+     the controls fell below the window (r37). Only the picture travels in
+     every change. Skip YouTube's fade out so the first frame is clear; its
+     normal fade returns when the change ends. */
+  html.ytzt-mode-moving #movie_player > :not(.html5-video-container) {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+
+  /* Without a picture, the black box fills its moving box instead of
+     overflowing it. */
+  html.ytzt-mode-moving:not(.ytzt-mode-picture)::view-transition-new(ytzt-player) {
+    height: 100%;
+  }
+
+  html.ytzt-mode-moving::view-transition-old(ytzt-masthead):only-child {
+    animation: ytzt-mode-up calc(var(--ytzt-mode-ms) * .5) var(--ytzt-mode-ease) both;
+  }
+
+  html.ytzt-mode-moving::view-transition-new(ytzt-masthead):only-child {
+    animation: ytzt-mode-down calc(var(--ytzt-mode-ms) * .667) var(--ytzt-mode-ease) calc(var(--ytzt-mode-ms) * .222) both;
+  }
+}
+
+@keyframes ytzt-mode-in {
+  from { opacity: 0; }
+}
+
+@keyframes ytzt-mode-up {
+  to { opacity: 0; transform: translateY(-100%); }
+}
+
+@keyframes ytzt-mode-down {
+  from { opacity: 0; transform: translateY(-100%); }
+}

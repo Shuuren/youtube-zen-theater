@@ -4,178 +4,414 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="popup.css">
-    <title>YouTube Zen Theater</title>
+    <link rel="stylesheet" href="preview.css">
+    <link rel="stylesheet" href="extras-preview.css">
+    <title>
+      Yūgen
+    </title>
   </head>
-  <body>
+  <body class="booting">
     <main class="panel">
-      <header class="header">
-        <div class="mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" role="img">
-            <rect x="3" y="5" width="26" height="18" rx="3"></rect>
-            <path d="M14 11l8 4-8 5z"></path>
-            <path d="M7 27h18"></path>
-          </svg>
-        </div>
-        <div>
-          <h1>YouTube Zen</h1>
-          <p>Fullscreen theater controls</p>
-        </div>
-      </header>
-
-      <section class="settings" aria-label="Settings">
-        <fieldset class="group">
-          <legend>Playback</legend>
-          <label class="row">
-            <span>
-              <strong>Auto Zen</strong>
-              <small>Apply automatically on videos</small>
-            </span>
-            <input type="checkbox" id="autoZen">
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>T shortcut</strong>
-              <small>Toggle Zen like theater mode</small>
-            </span>
-            <input type="checkbox" id="shortcutEnabled">
-          </label>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Content</legend>
-          <label class="row">
-            <span>
-              <strong>Live chat</strong>
-              <small>Click YouTube's native close control</small>
-            </span>
-            <input type="checkbox" id="hideLiveChat">
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>Top bar</strong>
-              <small>Remove search, profile, and nav</small>
-            </span>
-            <input type="checkbox" id="hideHeader">
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>Recommendations</strong>
-              <small>Keep only video and below content</small>
-            </span>
-            <input type="checkbox" id="hideRecommendations">
-          </label>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Reveal</legend>
-          <label class="row">
-            <span>
-              <strong>Top hover</strong>
-              <small>Show top bar at the upper edge</small>
-            </span>
-            <input type="checkbox" id="revealHeaderOnHover">
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>Side details</strong>
-              <small>Show title, channel, and comments</small>
-            </span>
-            <input type="checkbox" id="revealMetaOnHover">
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>Playlist</strong>
-              <small>Show queue and playlist panel</small>
-            </span>
-            <input type="checkbox" id="revealPlaylistOnHover">
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>Open style</strong>
-              <small>Choose hover edge or drawer button</small>
-            </span>
-            <select id="sideRevealMode">
-              <option value="drawer">Drawer</option>
-              <option value="hover">Hover</option>
-            </select>
-          </label>
-
-          <details class="advanced">
-            <summary>Advanced reveal tuning</summary>
-            <div class="advanced-grid">
-              <label class="row compact-row">
-                <span>
-                  <strong>Panel sides</strong>
-                  <small>Use one edge or both edges</small>
-                </span>
-                <select id="revealSideLayout">
-                  <option value="separate">Separate</option>
-                  <option value="same">Same side</option>
-                </select>
+      <section class="view root" id="view-root" aria-label="Yūgen settings">
+        <header class="header">
+          <img class="mark" src="../icons/n6/icon.svg" width="40" height="40" alt="">
+          <div class="grow">
+            <h1>
+              Yūgen
+            </h1>
+            <p id="auto-status">
+              Starts on every video
+            </p>
+          </div>
+          <input type="checkbox" id="autoZen" role="switch" aria-label="Start automatically on every video">
+        </header>
+        <div class="settings">
+          <fieldset class="group" id="startup-mode">
+            <legend>
+              <span>Start in</span>
+              <button type="button" class="legend-action" id="startup-help" hidden>Turn on auto-start</button>
+            </legend>
+            <div class="picks">
+              <label class="pick">
+                <input type="radio" name="startupMode" value="zen">
+                <div class="art yt-mini zen" aria-hidden="true" inert></div>
+                <span class="pick-label">Yūgen mode</span>
               </label>
-
-              <label class="row compact-row">
-                <span>
-                  <strong data-side-position-title>Details side</strong>
-                  <small data-side-position-help>Playlist uses the opposite side</small>
-                </span>
-                <select id="sideHoverPosition">
-                  <option value="right">Right</option>
-                  <option value="left">Left</option>
-                </select>
-              </label>
-
-              <label class="row compact-row same-side-setting" data-same-side-only>
-                <span>
-                  <strong>Same-side split</strong>
-                  <small>Choose the top hover half</small>
-                </span>
-                <select id="sameSideSplit">
-                  <option value="playlist-top">Playlist top</option>
-                  <option value="details-top">Details top</option>
-                </select>
-              </label>
-
-              <label class="row compact-row range-row">
-                <span>
-                  <strong>Hover delay</strong>
-                  <small><output data-range-value="hoverRevealDelay">140ms</output></small>
-                </span>
-                <input type="range" id="hoverRevealDelay" min="0" max="1000" step="20">
+              <label class="pick">
+                <input type="radio" name="startupMode" value="theater">
+                <div class="art yt-mini theater" aria-hidden="true" inert></div>
+                <span class="pick-label">Theater mode</span>
               </label>
             </div>
-          </details>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Appearance</legend>
-          <label class="row">
-            <span>
-              <strong>Drawer build</strong>
-              <small>Use Zen drawer or YouTube surface</small>
-            </span>
-            <select id="drawerImplementation">
-              <option value="custom">Zen</option>
-              <option value="native">Native</option>
-            </select>
-          </label>
-
-          <label class="row">
-            <span>
-              <strong>Liquid glass</strong>
-              <small>Transparent blur effect</small>
-            </span>
-            <input type="checkbox" id="drawerGlassEffect">
-          </label>
-        </fieldset>
+            <div class="card">
+              <label class="row">
+                <span class="text"><strong>Load videos in theater<button type="button" class="info-mark" aria-label="About Load videos in theater" aria-expanded="false" aria-controls="theater-load-info"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 7.2v4M8 4.7v.1"/></svg></button></strong><small>The page doesn't jump as a video opens</small></span>
+                <span class="info-bubble" id="theater-load-info" role="tooltip" hidden>Turns on YouTube's own theater setting, the one its theater button saves, so videos open in theater from the first frame. Turning this or auto-start off puts your previous setting back. If you remove Yūgen while it's on, press YouTube's theater button once.</span>
+                <input type="checkbox" id="theaterOnLoad" role="switch">
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>
+              Hide
+            </legend>
+            <div class="card">
+              <div class="row nav split">
+                <button type="button" class="nav-hit" data-open="topbar" aria-label="Top bar options"></button>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M3 8h6"/></svg></span>
+                <span class="text"><strong>Top bar</strong><small id="topbar-summary"></small></span>
+                <input type="checkbox" id="hideHeader" role="switch" aria-label="Hide top bar">
+                <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+              </div>
+              <div class="row nav split">
+                <button type="button" class="nav-hit" data-open="recommendations" aria-label="Recommendations options"></button>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="5" height="4" rx="1"/><rect x="2.5" y="9" width="5" height="4" rx="1"/><path d="M10 4h3.5M10 10h3.5"/></svg></span>
+                <span class="text"><strong>Recommendations</strong><small>Their side space stays empty</small></span>
+                <input type="checkbox" id="hideRecommendations" role="switch" aria-label="Hide recommendations">
+                <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+              </div>
+              <div class="row nav split">
+                <button type="button" class="nav-hit" data-open="chat" aria-label="Live chat options"></button>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 4h10v6H7l-3 2.5V10H3z"/></svg></span>
+                <span class="text"><strong>Live chat</strong><small>Closes when a video starts</small></span>
+                <input type="checkbox" id="hideLiveChat" role="switch" aria-label="Close live chat on start">
+                <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>
+              Panels
+            </legend>
+            <div class="card">
+            <button type="button" class="row nav" data-open="playlist">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5.5 4.5h8M5.5 8h8M5.5 11.5h8M2.8 4.5h.01M2.8 8h.01M2.8 11.5h.01"/></svg></span>
+              <span class="text"><strong>Queue and playlists</strong></span>
+              <span class="value" id="playlist-value"></span>
+              <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+            </button>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>
+              Controls and motion
+            </legend>
+            <div class="card">
+            <button type="button" class="row nav" data-open="shortcut">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="8" rx="2"/><path d="M5 10h6"/></svg></span>
+              <span class="text"><strong>Keyboard shortcut</strong></span>
+              <span class="value" id="shortcut-value"></span>
+              <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+            </button>
+            <div class="row nav split">
+              <button type="button" class="nav-hit" data-open="motion" aria-label="Animation options"></button>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 8c2-4 4-4 5.5 0s3.5 4 5.5 0"/></svg></span>
+              <span class="text"><strong>Animations</strong><small id="motion-help">Mode changes, panels and more</small></span>
+              <input type="checkbox" id="animations" role="switch" aria-label="Animations">
+              <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+            <button type="button" class="row nav" data-open="refinements">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.2"/></svg></span>
+              <span class="text"><strong>Refinements</strong><small id="refinements-summary"></small></span>
+              <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+            </button>
+            </div>
+          </fieldset>
+          <div class="card">
+            <button type="button" class="row nav" data-open="extras">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.1 4.1l1.8 1.8M10.1 10.1l1.8 1.8M4.1 11.9l1.8-1.8M10.1 5.9l1.8-1.8"/></svg></span>
+              <span class="text"><strong>Extras</strong><small id="extras-value"></small></span>
+              <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+            </button>
+          </div>
+          <div class="card">
+            <button type="button" class="row nav" data-open="advanced">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 5h6M12 5h1M3 11h1M7 11h6"/><circle cx="10.5" cy="5" r="1.5"/><circle cx="5.5" cy="11" r="1.5"/></svg></span>
+              <span class="text"><strong>Advanced</strong><small>Export, import, reset and diagnostics</small></span>
+              <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">
+        </p>
+      </section>
+      <section class="view detail" id="view-detail" aria-labelledby="detail-title" inert>
+        <div class="detail-head">
+          <button type="button" class="back" id="detail-back" aria-label="Back to settings">
+            <svg viewBox="0 0 7 12" aria-hidden="true"><path d="M6 1 1 6l5 5"/></svg>
+          </button>
+          <h2 id="detail-title">
+          </h2>
+        </div>
+        <div class="settings">
+        <section class="layout-preview" aria-label="Preview">
+          <div class="preview-scene" id="preview-scene" tabindex="0" aria-label="Sample watch page. Scroll inside or use the playlist button.">
+          </div>
+          <div class="preview-scene demo" id="demo" hidden>
+            <div class="demo-video">
+              <div class="demo-frame" aria-hidden="true">
+                <svg viewBox="0 0 180 104" fill="none">
+                  <path fill="#c4ccf8" d="M0 0h180v104H0z"/>
+                  <circle cx="113" cy="35" r="21" fill="#ffdaae"/>
+                  <path d="M0 60 45 25l56 47 37-27 42 28v31H0Z" fill="#858fcd"/>
+                  <path d="m0 49 54 35 41-24 32 8 53-31v67H0Z" fill="#47538f"/>
+                  <path d="m0 71 37-7 59 17 38-5 46-15v43H0Z" fill="#242d60"/>
+                </svg>
+              </div>
+              <button type="button" class="demo-undo" aria-label="Back to 1:27" hidden>Back to 1:27</button>
+              <div class="sample-controls"><i></i><span>▶ &nbsp; <span id="demo-time">1:27</span> / 5:56 <button type="button" id="preview-chapters" class="demo-chapter" aria-expanded="false" aria-controls="demo-chapters">Intro ›</button></span></div>
+            </div>
+            <section id="demo-chapters" aria-label="Preview chapters" inert>
+              <header><b>Chapters</b><button type="button" class="demo-undo" aria-label="Back to 1:27" hidden>1:27</button><button type="button" id="demo-close" aria-label="Close chapters">×</button></header>
+              <button type="button" data-time="0:00"><span>0:00</span> Intro</button>
+              <button type="button" data-time="3:58"><span>3:58</span> Outlook</button>
+            </section>
+          </div>
+          <div class="preview-scene x-stage" id="extras-scene" tabindex="0" hidden>
+          </div>
+          <p class="preview-feedback" id="preview-feedback" role="status" aria-live="polite">
+            Sample layout. Preview actions do not change your settings.
+          </p>
+        </section>
+          <div class="page" data-page="topbar" data-title="Top bar" data-preview="layout" hidden>
+            <div class="card">
+              <label class="row">
+                <span class="text"><strong>Hide top bar</strong><small>Lets the video fill the window height</small></span>
+                <input type="checkbox" data-mirror="hideHeader" role="switch">
+              </label>
+              <label class="row">
+                <span class="text"><strong>Reveal top bar</strong><small>Hover the top or scroll down</small><small class="hint"><kbd>/</kbd> opens Search any time</small></span>
+                <input type="checkbox" id="revealHeaderOnHover" role="switch">
+              </label>
+            </div>
+          </div>
+          <div class="page" data-page="recommendations" data-title="Recommendations" data-preview="layout" hidden>
+            <div class="card">
+              <label class="row">
+                <span class="text"><strong>Hide recommendations</strong><small>Their side space stays empty</small></span>
+                <input type="checkbox" data-mirror="hideRecommendations" role="switch">
+              </label>
+            </div>
+          </div>
+          <div class="page" data-page="chat" data-title="Live chat" data-preview="layout" hidden>
+            <div class="card">
+              <label class="row">
+                <span class="text"><strong>Close live chat on start</strong><small>A chat you reopen stays open</small></span>
+                <input type="checkbox" data-mirror="hideLiveChat" role="switch">
+              </label>
+            </div>
+          </div>
+          <div class="page" data-page="extras" data-title="Extras" hidden>
+            <div class="extras-groups" id="extras-list">
+            </div>
+          </div>
+          <div class="page" data-page="advanced" data-title="Advanced" hidden>
+            <fieldset class="group">
+              <legend>
+                Settings file
+              </legend>
+              <div class="card">
+                <button type="button" class="row action" id="export-settings">
+                  <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></span>
+                  <span class="text"><strong>Export settings</strong><small>Yūgen settings only, no YouTube data</small></span>
+                </button>
+                <button type="button" class="row action" id="import-settings">
+                  <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 10.5v-8M4.5 6 8 2.5 11.5 6M3 13.5h10"/></svg></span>
+                  <span class="text"><strong>Import settings</strong><small id="import-hint">Opens in a new tab to choose a file</small></span>
+                </button>
+              </div>
+              <input type="file" id="import-file" accept=".json,application/json" aria-label="Settings file" hidden>
+              <div class="review card" id="import-review" role="group" aria-label="Review import" hidden>
+                <p id="import-summary"></p>
+                <div class="review-actions">
+                  <button type="button" class="pill" id="import-cancel">Cancel</button>
+                  <button type="button" class="pill primary" id="import-apply">Import</button>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="group">
+              <legend>
+                Reset
+              </legend>
+              <div class="card">
+                <button type="button" class="row action" id="reset-settings">
+                  <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8a4.5 4.5 0 1 0 1.3-3.2M3.5 2.5v2.8h2.8"/></svg></span>
+                  <span class="text"><strong>Reset to defaults</strong></span>
+                </button>
+              </div>
+            </fieldset>
+            <fieldset class="group">
+              <legend>
+                Diagnostics
+              </legend>
+              <div class="card page-health">
+                <div class="row static">
+                  <span class="text"><strong>Page health</strong><small id="diagnostics-state">Checking current tab…</small></span>
+                  <button type="button" class="icon-button" id="check-again" aria-label="Check again"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg></button>
+                </div>
+                <ul class="checks" id="page-checks" hidden></ul>
+              </div>
+              <div class="card">
+                <button type="button" class="row action" id="copy-report">
+                  <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></span>
+                  <span class="text"><strong>Copy report</strong><small>Settings and layout only, no video or account</small></span>
+                </button>
+                <button type="button" class="row action" id="download-report">
+                  <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></span>
+                  <span class="text"><strong>Download report</strong></span>
+                </button>
+              </div>
+            </fieldset>
+            <p class="advanced-feedback" role="status" aria-live="polite">
+              <span id="advanced-message"></span>
+              <button type="button" class="pill" id="advanced-undo" hidden>Undo</button>
+            </p>
+          </div>
+          <div class="page" data-page="playlist" data-title="Queue and playlists" data-preview="layout" hidden>
+            <fieldset class="group">
+              <legend>
+                Location
+              </legend>
+              <div class="card list">
+                <label class="row option">
+                  <span class="text"><strong>In player</strong><small>Opens from the playlist button in the player</small></span>
+                  <input type="radio" name="playlistLocation" value="card">
+                </label>
+                <label class="row option">
+                  <span class="text"><strong>On page</strong><small>Stays below the video</small></span>
+                  <input type="radio" name="playlistLocation" value="page">
+                </label>
+                <label class="row option">
+                  <span class="text"><strong>Hidden</strong><small>No queue or playlist in Yūgen mode</small></span>
+                  <input type="radio" name="playlistLocation" value="hidden">
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="page" data-page="shortcut" data-title="Keyboard shortcut" hidden>
+            <fieldset class="group" id="shortcut-key">
+              <legend>
+                Yūgen mode key
+              </legend>
+              <div class="card list">
+                <label class="row option">
+                  <span class="text"><strong>T</strong><small>Shift+T for theater mode</small></span>
+                  <input type="radio" name="zenShortcut" value="t">
+                </label>
+                <label class="row option">
+                  <span class="text"><strong>Shift+T</strong><small>T for theater mode</small></span>
+                  <input type="radio" name="zenShortcut" value="shift-t">
+                </label>
+              </div>
+            </fieldset>
+            <p class="page-note">Esc leaves Yūgen mode the way you entered it.</p>
+          </div>
+          <div class="page" data-page="motion" data-title="Animations" data-preview="layout" hidden>
+            <div class="card">
+              <label class="row" data-demo-part="all">
+                <span class="text"><strong>Animations</strong><small id="motion-master-help">Turn off for instant transitions</small></span>
+                <input type="checkbox" data-mirror="animations" role="switch">
+              </label>
+            </div>
+            <fieldset class="group" id="motion-parts">
+              <legend>
+                Animate
+              </legend>
+              <div class="card">
+                <label class="row" data-demo-part="modes">
+                  <span class="text"><strong>Mode changes</strong><small>Default view, theater and Yūgen mode</small></span>
+                  <input type="checkbox" id="animateModes" role="switch">
+                </label>
+                <label class="row" data-demo-part="panels">
+                  <span class="text"><strong>Side panels</strong><small>Comments, chapters, live chat and playlists</small></span>
+                  <input type="checkbox" id="animatePanels" role="switch">
+                </label>
+                <label class="row" data-demo-part="topbar">
+                  <span class="text"><strong>Top bar</strong><small>Slide-in on scroll and the Search hint</small></span>
+                  <input type="checkbox" id="animateTopBar" role="switch">
+                </label>
+                <label class="row" data-demo-part="returns">
+                  <span class="text"><strong>Return buttons</strong><small>Back to video, timestamps and smooth scroll</small></span>
+                  <input type="checkbox" id="animateReturns" role="switch">
+                </label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="page" data-page="refinements" data-title="Refinements" hidden>
+            <div class="card">
+              <label class="row">
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7"/></svg></span>
+                <span class="text"><strong>Back to video<button type="button" class="info-mark" aria-label="About Back to video" aria-expanded="false" aria-controls="back-video-info"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 7.2v4M8 4.7v.1"/></svg></button></strong><small>When the video is out of view</small></span>
+                <span class="info-bubble" id="back-video-info" role="tooltip" hidden>The label shows on your first few videos. After that, just the arrow.</span>
+                <input type="checkbox" id="videoReturnEnabled" role="switch">
+              </label>
+              <div class="row nav split">
+                <button type="button" class="nav-hit" data-open="timestamp" aria-label="Back to timestamp options"></button>
+                <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span>
+                <span class="text"><strong>Back to timestamp</strong><small id="timestamp-value"></small></span>
+                <input type="checkbox" id="timeReturnEnabled" role="switch" aria-label="Back to timestamp">
+                <svg class="chev" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="page" data-page="timestamp" data-parent="refinements" data-title="Back to timestamp" data-preview="motion" hidden>
+            <div class="card">
+              <label class="row">
+                <span class="text"><strong>Back to timestamp</strong><small>Return after a timestamp or chapter jump</small></span>
+                <input type="checkbox" data-mirror="timeReturnEnabled" role="switch">
+              </label>
+            </div>
+            <fieldset class="group" id="time-return-place">
+              <legend>
+                Location
+              </legend>
+              <div class="card list">
+                <label class="row option">
+                  <span class="text"><strong>On video</strong><small>Button above the player timeline</small></span>
+                  <input type="radio" name="timeReturn" value="video">
+                </label>
+                <label class="row option">
+                  <span class="text"><strong>Inline</strong><small>Next to the comment or in the panel header</small></span>
+                  <input type="radio" name="timeReturn" value="inline">
+                </label>
+                <label class="row option">
+                  <span class="text"><strong>Both</strong></span>
+                  <input type="radio" name="timeReturn" value="both">
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
       </section>
     </main>
-    <script src="popup.js"></script>
+    <script src="../src/extras-catalog.js">
+    </script>
+    <script src="extras.js">
+    </script>
+    <script src="extras-markup.js">
+    </script>
+    <script src="extras-preview.js">
+    </script>
+    <script src="preview-markup.js">
+    </script>
+    <script src="preview-render.js">
+    </script>
+    <script src="preview-demo.js">
+    </script>
+    <script src="preview.js">
+    </script>
+    <script src="motion-preview.js">
+    </script>
+    <script src="navigation.js">
+    </script>
+    <script src="transfer.js">
+    </script>
+    <script src="advanced.js">
+    </script>
+    <script src="diagnostics.js">
+    </script>
+    <script src="info-marks.js"></script>
+    <script src="popup.js">
+    </script>
   </body>
 </html>

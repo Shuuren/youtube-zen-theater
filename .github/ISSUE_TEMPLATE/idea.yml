@@ -1,0 +1,15 @@
+name: Suggest something
+description: An idea for Yūgen
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What gets in your way on YouTube?
+      description: The moment it happens matters more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

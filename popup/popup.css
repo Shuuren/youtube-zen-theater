@@ -1,136 +1,257 @@
-@view-transition {
-  navigation: auto;
-}
-
-html {
+/* Yūgen popup, option A. Tokens come from DESIGN.md (Prism Twilight).
+   Layout starts from the X extension settings: app header with the main
+   switch, picture cards, grouped rows that open detail pages with a preview.
+   Rows follow one column: 44px rows, 12px insets. */
+:root {
+  color-scheme: light dark;
+  /* Dark rows are a near-neutral charcoal. The indigo is kept for the header. */
+  --surface-page: light-dark(#f6ede3, #09090d);
+  --surface-raised: light-dark(#fefcf8, #16161c);
+  --surface-sunken: light-dark(#ece4e6, #0e0e13);
+  --content-primary: light-dark(#181939, #f6f4f8);
+  --content-secondary: light-dark(#514b68, #d7d5df);
+  --content-tertiary: light-dark(#625e7c, #9d9aab);
+  --border-default: light-dark(#e6dee6, #25252e);
+  --border-strong: light-dark(#cfcaed, #4b4a58);
+  --accent: light-dark(#232454, #f6ede3);
+  --on-accent: light-dark(#fefcf8, #181939);
+  /* Dark switches: the cream accent at full strength glared on charcoal. */
+  --switch-on: light-dark(#232454, color-mix(in oklab, #f6ede3 66%, #16161c));
+  --danger: light-dark(#c41d3a, #ff8597);
+  --focus: light-dark(#232454, #7c86d4);
+  --tile: light-dark(#e5dff2, #23232c);
+  --glyph: light-dark(#232454, #e2e0ea);
+  --hover: light-dark(#18193908, #ffffff0a);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-pill: 999px;
+  --shadow-raised: 0 0 0 1px light-dark(transparent, #ffffff0d), 0 1px 2px light-dark(#1819390d, #0000), 0 6px 20px light-dark(#1819391a, #0000);
+  --fast: 150ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* Switch thumb: a smoothstep over 198ms. */
+  --switch: 198ms cubic-bezier(.45, 0, .55, 1);
+  --page-move: 260ms cubic-bezier(.2, .8, .2, 1);
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
   width: 372px;
   margin: 0;
-  background: #0a0a0a;
-  color: #f7f7f7;
-  font: 13px/1.4 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--surface-page);
+  color: var(--content-primary);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, Inter, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .panel {
-  padding: 14px;
+  position: relative;
+  height: 600px;
+  overflow: hidden;
 }
 
-.header {
+/* Two views share the frame. The detail page slides in from the right. */
+.view {
+  position: absolute;
+  inset: 0;
   display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 12px 12px 0;
+  background: var(--surface-page);
+}
+
+.view.detail {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.in-detail .view.root {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-24px);
+}
+
+.in-detail .view.detail {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .view {
+    transition: transform var(--page-move), opacity var(--page-move), visibility 0s linear 260ms;
+  }
+
+  .in-detail .view.detail,
+  body:not(.in-detail) .view.root {
+    transition-delay: 0s;
+  }
+}
+
+/* Header: the one place the Prism light appears. */
+.header {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 12px;
-  padding: 4px 2px 14px;
+  padding: 12px 14px 20px;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, light-dark(#cfcaed, #1b1b39), light-dark(#e5dff2, #232454) 70%, light-dark(#f2e7ea, #2a2a5c));
+  box-shadow: 0 0 0 1px light-dark(#0000, rgb(255 255 255 / 8%));
+  isolation: isolate;
+}
+
+.header::after {
+  /* Twilight horizon: two soft radial glows with eased stops (Emil,
+     surfaces.md "Eased gradients"), mixed in oklab so peach and lavender
+     don't muddy. No blur filter and no hard edge. */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 75%;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 85% at 50% 100% in oklab,
+    light-dark(rgb(255 207 180 / 0.75), rgb(244 217 200 / 0.42)) 0.0%,
+    light-dark(rgb(255 207 180 / 0.553), rgb(244 217 200 / 0.31)) 19.0%,
+    light-dark(rgb(255 207 180 / 0.406), rgb(244 217 200 / 0.227)) 34.0%,
+    light-dark(rgb(255 207 180 / 0.286), rgb(244 217 200 / 0.16)) 47.0%,
+    light-dark(rgb(255 207 180 / 0.209), rgb(244 217 200 / 0.117)) 56.5%,
+    light-dark(rgb(255 207 180 / 0.146), rgb(244 217 200 / 0.081)) 65.0%,
+    light-dark(rgb(255 207 180 / 0.095), rgb(244 217 200 / 0.053)) 73.0%,
+    light-dark(rgb(255 207 180 / 0.056), rgb(244 217 200 / 0.032)) 80.2%,
+    light-dark(rgb(255 207 180 / 0.032), rgb(244 217 200 / 0.018)) 86.1%,
+    light-dark(rgb(255 207 180 / 0.016), rgb(244 217 200 / 0.009)) 91.0%,
+    light-dark(rgb(255 207 180 / 0.006), rgb(244 217 200 / 0.003)) 95.2%,
+    light-dark(rgb(255 207 180 / 0.002), rgb(244 217 200 / 0.001)) 98.2%,
+    light-dark(rgb(255 207 180 / 0.0), rgb(244 217 200 / 0.0)) 100.0%),
+    radial-gradient(110% 100% at 50% 100% in oklab,
+    light-dark(rgb(230 178 198 / 0.6), rgb(124 134 212 / 0.5)) 0.0%,
+    light-dark(rgb(230 178 198 / 0.443), rgb(124 134 212 / 0.369)) 19.0%,
+    light-dark(rgb(230 178 198 / 0.325), rgb(124 134 212 / 0.271)) 34.0%,
+    light-dark(rgb(230 178 198 / 0.229), rgb(124 134 212 / 0.191)) 47.0%,
+    light-dark(rgb(230 178 198 / 0.167), rgb(124 134 212 / 0.139)) 56.5%,
+    light-dark(rgb(230 178 198 / 0.116), rgb(124 134 212 / 0.097)) 65.0%,
+    light-dark(rgb(230 178 198 / 0.076), rgb(124 134 212 / 0.063)) 73.0%,
+    light-dark(rgb(230 178 198 / 0.045), rgb(124 134 212 / 0.037)) 80.2%,
+    light-dark(rgb(230 178 198 / 0.025), rgb(124 134 212 / 0.021)) 86.1%,
+    light-dark(rgb(230 178 198 / 0.013), rgb(124 134 212 / 0.011)) 91.0%,
+    light-dark(rgb(230 178 198 / 0.005), rgb(124 134 212 / 0.004)) 95.2%,
+    light-dark(rgb(230 178 198 / 0.001), rgb(124 134 212 / 0.001)) 98.2%,
+    light-dark(rgb(230 178 198 / 0.0), rgb(124 134 212 / 0.0)) 100.0%);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
 }
 
 .mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid #2d2d2d;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #181818, #080808);
-}
-
-.mark svg {
-  width: 28px;
-  height: 28px;
-  fill: none;
-  stroke: #f7f7f7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-}
-
-.mark path:nth-of-type(1) {
-  fill: #ff304f;
-  stroke: #ff304f;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  box-shadow: 0 1px 2px #1819391f, 0 6px 16px #18193926;
 }
 
 h1 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
+  font-size: 22px;
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
-p {
-  margin: 2px 0 0;
-  color: #a3a3a3;
+.header p {
+  margin: 3px 0 0;
+  color: var(--content-secondary);
   font-size: 12px;
 }
 
+/* Scrolling column with a soft veil at both edges. */
 .settings {
   display: grid;
-  gap: 14px;
+  flex: 1;
+  align-content: start;
+  /* An overflow-hidden card may shrink to 0 in an auto row once the list
+     overflows. That hid the last card (Advanced) below the scroll end. */
+  grid-auto-rows: max-content;
+  gap: 16px;
+  min-height: 0;
+  padding: 14px 0 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* The bottom veil leaves the next card half visible, so the list reads as scrollable. */
+  mask-image: linear-gradient(#0000, #000 10px, #000 calc(100% - 20px), #0000);
 }
 
-.group {
-  display: grid;
-  gap: 7px;
+.root .settings {
+  padding-bottom: 20px;
+}
+
+.group,
+fieldset {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.advanced {
-  overflow: hidden;
-  border: 1px solid #252525;
-  border-radius: 8px;
-  background: #101010;
-}
-
-.advanced summary {
-  min-height: 42px;
-  padding: 11px;
-  color: #e8e8e8;
-  font-weight: 650;
-  cursor: pointer;
-  list-style-position: inside;
-}
-
-.advanced-grid {
+.group {
   display: grid;
-  gap: 7px;
-  padding: 0 7px 7px;
 }
 
 legend {
-  margin: 0 0 1px;
-  padding: 0 2px;
-  color: #d6d6d6;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  margin: 0 0 6px;
+  padding: 0 12px;
+  color: var(--content-tertiary);
+  font-size: 12px;
+  font-weight: 600;
 }
 
+.card {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+/* Rows: 44px minimum, inset separators that start after the icon. */
 .row {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  min-height: 50px;
-  padding: 9px 11px;
-  border: 1px solid #252525;
-  border-radius: 8px;
-  background: #111;
-}
-
-.compact-row {
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
   min-height: 44px;
-  padding: 8px 10px;
-  background: #151515;
+  margin: 0;
+  padding: 9px 12px;
+  border: 0;
+  background: linear-gradient(var(--border-default), var(--border-default)) right 12px top 0 / calc(100% - 24px) 1px no-repeat;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.compact-row[hidden] {
-  display: none;
+.row:has(> .ico) {
+  background-size: calc(100% - 62px) 1px;
+}
+
+.card > .row:first-child {
+  background: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
 }
 
 strong,
@@ -139,78 +260,652 @@ small {
 }
 
 strong {
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 small {
-  margin-top: 2px;
-  color: #9ca3af;
-  font-size: 11px;
+  margin-top: 1px;
+  color: var(--content-tertiary);
+  font-size: 12px;
 }
 
+.ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tile);
+  color: var(--glyph);
+}
+
+.ico svg,
+.chev,
+.back svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+
+.value {
+  color: var(--content-tertiary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chev {
+  flex: none;
+  width: 7px;
+  height: 12px;
+  color: var(--content-tertiary);
+  stroke-width: 1.6;
+}
+
+/* A row that both toggles and opens: the switch toggles, the rest opens. */
+.nav-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.split > :not(.nav-hit) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.split > input[type="checkbox"] {
+  pointer-events: auto;
+}
+
+.nav-hit:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.row.nav:hover,
+  .split:has(.nav-hit:hover),
+  .option:hover {
+    background-color: var(--hover);
+  }
+}
+
+/* Switch: track 44 x 26, thumb travels 18px. */
 input[type="checkbox"] {
   position: relative;
   flex: 0 0 auto;
-  width: 38px;
-  height: 22px;
+  width: 44px;
+  height: 26px;
+  margin: 0;
   appearance: none;
-  border: 1px solid #343434;
-  border-radius: 999px;
-  background: #1c1c1c;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
   cursor: pointer;
-  transition: background 140ms ease, border-color 140ms ease;
+  transition: background-color var(--switch);
 }
 
 input[type="checkbox"]::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #fafafa;
-  transition: transform 140ms ease;
+  background: var(--surface-raised);
+  box-shadow: 0 1px 3px #18193940;
+  transition: transform var(--switch), background-color var(--switch);
+}
+
+/* Off: a plain recessed track. The old 1.5px ring read as a focus ring. */
+input[type="checkbox"]:not(:checked) {
+  background: light-dark(var(--border-strong), #34343e);
+}
+
+input[type="checkbox"]:not(:checked)::after {
+  background: light-dark(var(--surface-raised), #bdbac6);
 }
 
 input[type="checkbox"]:checked {
-  border-color: #ff304f;
-  background: #ff304f;
+  background: var(--switch-on);
 }
 
 input[type="checkbox"]:checked::after {
-  transform: translateX(16px);
+  background: var(--on-accent);
+  transform: translateX(18px);
 }
 
-input[type="checkbox"]:focus-visible {
-  outline: 2px solid #f7f7f7;
-  outline-offset: 2px;
+/* Option lists: one row per choice, a check marks the saved one. */
+.option input[type="radio"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
 }
 
-select {
-  min-width: 88px;
-  height: 32px;
-  padding: 0 28px 0 10px;
-  border: 1px solid #343434;
+.option input[type="radio"]:checked {
+  background: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Stacked row: a title above an equal-width segmented control. */
+.row.stack {
+  display: grid;
+  gap: 8px;
+  cursor: default;
+}
+
+.choices {
+  display: flex;
+  padding: 2px;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+
+/* Equal-width cells so the weight change never shifts text. */
+.choices label {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.choices span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 30px;
   border-radius: 8px;
-  background: #1c1c1c;
-  color: #f7f7f7;
+  color: var(--content-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choices input:checked + span {
+  background: var(--surface-raised);
+  color: var(--content-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px #18193924, 0 0 0 1px light-dark(#0000, #ffffff12);
+}
+
+.choices input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
+/* Start in: picture cards. */
+.picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 4px 4px 0;
+}
+
+.pick {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.pick input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Selection like the macOS appearance picker: a ring with a small gap
+   around the picture, and a heavier label. No radio or tinted card. */
+.art {
+  display: block;
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--shadow-raised);
+}
+
+/* A quieter ring than the switch fill: dark mode's cream accent at full
+   strength glared around a photo. */
+.pick:has(input:checked) .art {
+  box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px light-dark(var(--accent), rgb(246 237 227 / 42%));
+}
+
+.pick:has(input:focus-visible) .art {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
+.pick-label {
+  color: var(--content-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pick:has(input:checked) .pick-label {
+  color: var(--content-primary);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art {
+    transition: box-shadow var(--fast) var(--ease);
+  }
+}
+
+/* Detail page header (Radian: 30px back button, parent position restored). */
+.detail-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 0;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--content-primary);
+  cursor: pointer;
+}
+
+.back svg {
+  width: 7px;
+  height: 12px;
+  stroke-width: 1.8;
+}
+
+h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+
+.detail .layout-preview {
+  margin: 0;
+}
+
+.page {
+  display: grid;
+  gap: 0;
+}
+
+.page > :is(.card, .group) + :is(.card, .group) {
+  margin-top: 16px;
+}
+
+.row.static {
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row.action:hover {
+    background-color: var(--hover);
+  }
+}
+
+.row.action:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* Import review and the Undo line. */
+.review {
+  margin-top: 10px;
+  padding: 12px;
+}
+
+.review p {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+.review-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pill {
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  color: var(--content-primary);
   font: inherit;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
-input[type="range"] {
-  width: 132px;
-  accent-color: #ff304f;
+.pill.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.advanced-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  margin: 12px 12px 0;
+  color: var(--content-secondary);
+  font-size: 12px;
+}
+
+/* Information mark: a small filled ⓘ after a row's label, with a
+   24 px target. Its bubble opens on a 500 ms hover or a press; it is fixed, so cards never clip it. */
+.info-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin: 0 0 0 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--content-tertiary);
+  vertical-align: -2px;
+  cursor: help;
+
+  & svg { width: 15px; height: 15px; }
+  & circle { fill: currentColor; }
+  & path { fill: none; stroke: var(--surface-raised); stroke-width: 1.8; stroke-linecap: round; }
+  &::after { content: ""; position: absolute; inset: -5px; }
+  &:hover, &[aria-expanded="true"] { color: var(--content-secondary); }
+  &:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+}
+
+.info-bubble {
+  position: fixed;
+  z-index: 20;
+  max-width: 240px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: light-dark(#181939, #2c2c36);
+  color: #f6f4f8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 6px 20px #0000003d;
+
+  &[hidden] { display: none; }
+}
+
+/* A plain note under a page's last group. */
+.page-note {
+  margin: 10px 12px 0;
+  color: var(--content-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.advanced-feedback:has(#advanced-message:empty):has(#advanced-undo[hidden]) {
+  display: none;
+}
+
+/* Advanced opened in its own tab, where a file picker can stay open. */
+body.as-tab {
+  margin: 32px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+}
+
+html:has(body.as-tab) {
+  background: light-dark(#ebe2d8, #000);
+}
+
+/* A locked control keeps its saved value visible. */
+.row:has(> input:disabled),
+fieldset:disabled,
+fieldset:disabled label,
+input:disabled {
+  cursor: default;
+}
+
+.row:has(> input:disabled) > input,
+fieldset:disabled :is(.choices, .picks) {
+  opacity: .45;
+}
+
+.row:has(> input:disabled) > .text,
+fieldset:disabled .row-title {
+  opacity: .55;
+}
+
+/* Start in: the fix sits at the right end of its own section header. */
+#startup-mode > legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.legend-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent, var(--content-secondary));
+  font: inherit;
+  font-weight: 500;
   cursor: pointer;
 }
 
-select:focus-visible {
-  outline: 2px solid #f7f7f7;
+@media (hover: hover) and (pointer: fine) {
+  .legend-action:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.legend-action[hidden] {
+  display: none;
+}
+
+/* A second, quieter line under a row subtitle. */
+small.hint {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 16px;
+  margin: 0 1px;
+  padding: 0 3px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 1.5px;
+  border-radius: 4px;
+  color: var(--content-secondary);
+  font: 600 10px/13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+/* Routine save messages stay with screen readers. Only errors show. */
+.status {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  margin: 0;
+  color: var(--danger);
+  font-size: 12px;
+}
+
+.status:not([data-state="error"]) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.status[data-state="error"] {
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:is(button, input, .preview-scene):focus-visible {
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
-.range-row {
-  align-items: start;
+@media (prefers-reduced-motion: no-preference) {
+  button:not(.row, .nav-hit) {
+    transition: scale var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+  }
+
+  button:not(.row, .nav-hit, :disabled):active {
+    scale: .97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"],
+  input[type="checkbox"]::after,
+  button {
+    transition: none;
+  }
+}
+
+/* Extras folder: one group per area of YouTube. */
+.extras-groups {
+  display: grid;
+  gap: 16px;
+}
+
+.group > .card + .card {
+  margin-top: 10px;
+}
+
+.picks + .card {
+  margin-top: 14px;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  color: var(--content-secondary);
+  cursor: pointer;
+}
+
+.icon-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Page health: one line per YouTube part Zen relies on. */
+.checks {
+  display: grid;
+  margin: 0;
+  padding: 0 12px 10px;
+  list-style: none;
+  font-size: 12px;
+}
+
+.checks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border-default);
+  color: var(--content-secondary);
+}
+
+.checks li span:last-child {
+  color: var(--content-tertiary);
+}
+
+.checks li[data-state="missing"] span:last-child {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* While the popup loads saved settings nothing animates, so switches and
+   picture cards appear already in place instead of toggling on open. */
+body.booting *,
+body.booting *::before,
+body.booting *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Shown only while the system's Reduce Motion overrides the switches. */
+.overridden .card {
+  opacity: .55;
 }
